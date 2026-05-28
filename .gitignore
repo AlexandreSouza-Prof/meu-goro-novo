@@ -1,0 +1,19 @@
+# System / IDE
+.agent/
+.vscode/
+.idea/
+*.code-workspace
+
+# Dependency directories
+node_modules/
+jspm_packages/
+web_modules/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# OS Files
+.DS_Store
+Thumbs.db

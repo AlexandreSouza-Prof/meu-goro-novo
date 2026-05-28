@@ -1,0 +1,10 @@
+{
+  "name": "meu-goro",
+  "version": "1.0.0",
+  "description": "Goró da Mansão - Local E-commerce",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 8080"
+  },
+  "dependencies": {}
+}

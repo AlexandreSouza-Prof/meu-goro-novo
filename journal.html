@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Hanken+Grotesk:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #0d0d0d;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+        .neon-lime-glow {
+            box-shadow: 0 0 15px rgba(195, 244, 0, 0.3);
+        }
+        .neon-magenta-glow {
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+        }
+        .glass-card {
+            backdrop-filter: blur(20px);
+            background: rgba(26, 26, 26, 0.6);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#e5e2e1",
+                      "outline": "#8e9192",
+                      "on-primary-fixed-variant": "#474646",
+                      "on-secondary-container": "#556d00",
+                      "on-secondary": "#283500",
+                      "primary": "#c9c6c5",
+                      "secondary-fixed-dim": "#abd600",
+                      "error": "#ffb4ab",
+                      "surface-container": "#20201f",
+                      "error-container": "#93000a",
+                      "secondary-container": "#c3f400",
+                      "tertiary-fixed-dim": "#ffabf3",
+                      "primary-fixed": "#e5e2e1",
+                      "on-tertiary-fixed-variant": "#810081",
+                      "on-error": "#690005",
+                      "surface-variant": "#353535",
+                      "tertiary": "#ffabf3",
+                      "primary-container": "#0d0d0d",
+                      "background": "#131313",
+                      "on-secondary-fixed-variant": "#3c4d00",
+                      "outline-variant": "#444748",
+                      "on-tertiary-fixed": "#380038",
+                      "on-surface-variant": "#c4c7c7",
+                      "on-background": "#e5e2e1",
+                      "tertiary-fixed": "#ffd7f5",
+                      "on-tertiary": "#5b005b",
+                      "on-primary-fixed": "#1c1b1b",
+                      "on-error-container": "#ffdad6",
+                      "surface-dim": "#131313",
+                      "primary-fixed-dim": "#c9c6c5",
+                      "inverse-on-surface": "#313030",
+                      "on-surface": "#e5e2e1",
+                      "on-tertiary-container": "#d900d9",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-primary": "#313030",
+                      "secondary": "#ffffff",
+                      "surface-container-high": "#2a2a2a",
+                      "secondary-fixed": "#c3f400",
+                      "surface-tint": "#c9c6c5",
+                      "surface-container-low": "#1c1b1b",
+                      "surface": "#131313",
+                      "surface-bright": "#393939",
+                      "surface-container-highest": "#353535",
+                      "on-secondary-fixed": "#161e00",
+                      "tertiary-container": "#200020",
+                      "inverse-primary": "#5f5e5e",
+                      "on-primary-container": "#7c7a7a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "base": "8px",
+                      "section-gap": "120px",
+                      "gutter": "24px",
+                      "margin-desktop": "80px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Bodoni Moda"],
+                      "headline-display": ["Bodoni Moda"],
+                      "body-md": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "headline-md": ["Bodoni Moda"],
+                      "label-caps": ["Hanken Grotesk"],
+                      "headline-lg-mobile": ["Bodoni Moda"]
+              },
+              "fontSize": {
+                      "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "headline-display": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface">
+<!-- TopAppBar Shell -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_15px_rgba(195,244,0,0.1)] transition-all duration-300 ease-out">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-full">
+<div class="font-headline-md text-headline-md font-bold text-secondary tracking-tighter">
+                Goró da Mansão
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors hover:drop-shadow-[0_0_8px_rgba(195,244,0,0.6)]" href="#">Shop</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors hover:drop-shadow-[0_0_8px_rgba(195,244,0,0.6)]" href="#">Philosophy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors hover:drop-shadow-[0_0_8px_rgba(195,244,0,0.6)]" href="#">Ambassadors</a>
+<a class="font-label-caps text-label-caps text-secondary border-b-2 border-secondary pb-1" href="#">Journal</a>
+</div>
+<div class="flex gap-6 items-center">
+<button class="text-secondary hover:drop-shadow-[0_0_8px_rgba(195,244,0,0.6)] transition-all">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+<button class="text-secondary hover:drop-shadow-[0_0_8px_rgba(195,244,0,0.6)] transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+<button class="md:hidden text-secondary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-24">
+<!-- Hero Section: Featured Article -->
+<section class="relative w-full h-[921px] flex items-end px-margin-mobile md:px-margin-desktop pb-24 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover filter brightness-[0.4] grayscale-[0.3]" data-alt="A high-stakes luxury nightlife scene in a dark, atmospheric lounge. The setting features sharp rim lighting reflecting off crystal glassware and polished marble surfaces. Deep charcoal shadows dominate the frame, punctuated by subtle neon lime reflections. The composition is cinematic and editorial, conveying a sense of exclusive mystery and high-energy sophistication in a premium dark-room studio style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjLCLe24kFti0bmqF84FHVtuqEXUSsxGwujqY0Fpys2Ot9RiA_EhkZUigEMH-t1NEdOegGZdrckcFSjWkP5a_K6Ss9SfsE-tO8eHs2qQlahLww_tlv7zy_5QpuzZ-XOcRJHRwdVYEasH4ivXDROnys3DtmWOeqzz40OJAbgqfN-YTD4aAaWU0NtBfo1rxOU85C2nSsyDaUJqzvCFh8EHyDN_0sTupbkOS4PWO3tdhtH-DyDUraDTZJJ3T0WgQ0Km1elNU1v1rSEh9n"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-4xl">
+<span class="font-label-caps text-label-caps text-secondary-container px-3 py-1 border border-secondary-container rounded-full mb-6 inline-block tracking-[0.2em] neon-lime-glow">LIFESTYLE</span>
+<h1 class="font-headline-display text-headline-lg-mobile md:text-headline-display text-secondary mb-8 leading-tight italic">
+                    A Anatomia de uma Noite Perfeita em SP
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10 leading-relaxed">
+                    Entre becos iluminados por neon e coberturas privativas, desvendamos o roteiro definitivo para quem exige o máximo da vida noturna paulistana sem comprometer o amanhã.
+                </p>
+<button class="group flex items-center gap-4 bg-transparent border border-secondary-container px-8 py-4 text-secondary-container font-label-caps text-label-caps transition-all duration-500 hover:bg-secondary-container hover:text-surface">
+                    LER ARTIGO COMPLETO
+                    <span class="material-symbols-outlined transition-transform group-hover:translate-x-2" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Article Grid Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-[1440px] mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<!-- Secondary Featured: Science -->
+<article class="md:col-span-7 group cursor-pointer">
+<div class="relative overflow-hidden mb-6 aspect-[16/9] border border-white/5">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A futuristic laboratory setting with cold blue and clinical lighting. Glass test tubes containing glowing cyan liquids are arranged with geometric precision. The aesthetic is high-tech luxury, featuring sharp focus and professional studio lighting with heavy contrast. Digital textures like subtle grain and deep blurs suggest a sophisticated scientific environment focused on molecular health and premium wellness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD596ABt6RkJTV4KX2NKU3W67LCY5MVBzJHGC-yj6vHZZdWmb6M2gobwZgZxwI1aU0ElbHRVtbDpT0nKdz8hcV54e8YBZF8PPtq2_g0u0UnE1jbyvWUsk2WMpS7nVUi9IAWMCzIm_c5nuu5hBIE2waEmOqxvZZo8ZGeefxfDTM-o8M_FcNSwVL9mXjsYa9_ZQ9P7bn_wW5qJq9VOm-bjE5-Es63Ix0zeyt7m-fcOgxUEwfWcFbdPTxVyE2nez4pX5tCx8tUlbw1UFTQ"/>
+<div class="absolute top-6 left-6">
+<span class="bg-surface/80 backdrop-blur-md px-4 py-1 font-label-caps text-[10px] text-tertiary border border-tertiary/30 rounded-full neon-magenta-glow">SCIENCE</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-secondary mb-4 group-hover:text-secondary-container transition-colors">
+                        Por que o Hangover não é inevitável: A ciência da B12
+                    </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 line-clamp-2">
+                        Exploramos como a suplementação inteligente e a redução de danos molecular podem transformar sua experiência com bebidas premium.
+                    </p>
+<div class="flex items-center gap-4 text-on-surface-variant font-label-caps text-[10px]">
+<span>8 MIN READ</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span>DR. MARCO AURELIO</span>
+</div>
+</article>
+<!-- Sidebar / Small Articles -->
+<div class="md:col-span-5 flex flex-col gap-12">
+<!-- Culture Item -->
+<article class="flex gap-6 group cursor-pointer border-b border-white/5 pb-12">
+<div class="w-1/3 aspect-square overflow-hidden bg-surface-container border border-white/5">
+<img alt="" class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0" data-alt="A minimalist fashion editorial shot featuring high-end dark streetwear. The lighting is dramatic and asymmetric, casting long shadows against a deep charcoal textured wall. Subtle neon magenta accents highlight the fabric textures. The mood is provocative and exclusive, capturing the essence of a midnight capsule collection in a high-fashion, luxury studio environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvBMrDwgw98RA3NrYuG0UyPsQjU_Wfyy0MZjrM0oODJZson0yPNmUU5TzKaSeFo3kcOZ_-Kczu6L5M1jbN0-81R4KqHhF8g6NvqbFwb5YV3xNaxJgKQNktMALZQDlVkSZL7mnmM217S9CuaUX3_CS-gMLN7iisrvviAMHEkquS7x0znP4UTtR7YRIGY0_2yZp8lDWmIF3c10v6eOqD99XMRMCKE1f5vhTc3-iNsxeuke0gkvONOMzDoVN1prUfTnvYHuTJiDTl2z1F"/>
+</div>
+<div class="w-2/3">
+<span class="font-label-caps text-[10px] text-secondary-container mb-2 block">CULTURE</span>
+<h3 class="font-headline-md text-[20px] text-secondary mb-2 group-hover:text-secondary-container transition-colors leading-tight">
+                                Drops: Coleção Cápsula Midnight
+                            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-2">
+                                O lifestyle Goró agora se traduz em vestuário. Conheça as peças limitadas.
+                            </p>
+</div>
+</article>
+<!-- Another Small Item -->
+<article class="flex gap-6 group cursor-pointer border-b border-white/5 pb-12">
+<div class="w-1/3 aspect-square overflow-hidden bg-surface-container border border-white/5">
+<img alt="" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110" data-alt="A macro shot of a sophisticated cocktail being prepared in a dimly lit, high-end bar. Fine droplets of liquid are suspended in the air, illuminated by a sharp, cold rim light. The color palette is dominated by deep blacks and metallic silvers with a hint of vibrant lime. The image captures the kinetic energy and precise craftsmanship of a professional mixology session." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX-FMPCAI_ka6v_5W7_sAB_7WpBJtzl6HU-qTzqjcgXFcJ5N_PI5oeDXd3tipxeku5vo268jkFwWhYRzakiRxf5acZ10f8_lKpa0yraaHnfjo0lfTyGu3BIL7WMN3D1OQu6c-ckjWm-PovnY-QpnSyap4y75cfgJ7I0DG4MVO9ErubZwxoOBzVIm73-7zeHruu4yWe8MD2QiDJSBTPjB9V2ZNzG-w4KffgKlB6OxgvUsf8xuv9zS97Md3od78m-u8Ruly8py4vUAKw"/>
+</div>
+<div class="w-2/3">
+<span class="font-label-caps text-[10px] text-secondary-container mb-2 block">LIFESTYLE</span>
+<h3 class="font-headline-md text-[20px] text-secondary mb-2 group-hover:text-secondary-container transition-colors leading-tight">
+                                Mixologia &amp; Redução de Danos
+                            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-2">
+                                Como bartenders de elite estão incorporando ingredientes funcionais.
+                            </p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Newsletter Section: 'Entre na Lista' -->
+<section class="bg-surface-container-lowest border-y border-outline-variant py-section-gap px-margin-mobile md:px-margin-desktop relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+<div class="w-full h-full bg-gradient-to-l from-secondary-container/20 to-transparent"></div>
+</div>
+<div class="max-w-4xl mx-auto text-center relative z-10">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary mb-6">
+                    Acesso Exclusivo à Mansão
+                </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-2xl mx-auto">
+                    Inscreva-se para receber convites para eventos secretos, lançamentos de coleções cápsula e insights da ciência do bem-estar noturno.
+                </p>
+<form class="flex flex-col md:flex-row gap-6 max-w-xl mx-auto">
+<div class="flex-grow relative">
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-secondary-container focus:ring-0 text-secondary font-label-caps text-label-caps py-4 transition-all" placeholder="SEU MELHOR E-MAIL" type="email"/>
+<div class="absolute bottom-0 left-0 h-[1px] w-0 bg-secondary-container transition-all duration-500 input-focus-line"></div>
+</div>
+<button class="bg-transparent border border-secondary-container text-secondary-container font-label-caps text-label-caps px-10 py-4 hover:bg-secondary-container hover:text-surface transition-all duration-300 whitespace-nowrap neon-lime-glow" type="submit">
+                        ENTRE NA LISTA
+                    </button>
+</form>
+</div>
+</section>
+<!-- More Articles Horizontal Grid -->
+<section class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-[1440px] mx-auto">
+<div class="flex justify-between items-end mb-16">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-[0.3em] block mb-2">ARQUIVO</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary">Edições Anteriores</h2>
+</div>
+<a class="hidden md:flex items-center gap-2 font-label-caps text-label-caps text-secondary-container hover:underline" href="#">
+                    VER TUDO <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] overflow-hidden bg-surface-container-high mb-6">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A detailed, close-up shot of a luxury beverage bottle featuring a sleek, minimalist label. The lighting creates a sharp rim effect, emphasizing the bottle's silhouette against a pitch-black studio background. The glass surfaces have a subtle metallic sheen, and the overall mood is sophisticated and disruptive, using a high-contrast dark mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMHxrXhrmq7Tj78O9r9GFhEYOYUfrlpZbN3QhF8G-lTNVRVswLLN28Kie_3oGWHjABVYWYZIVNjSrpoDEONjYzNeHRUF154EYqzAjzh7RkvY0dwR1-84ba_1QLumuoVGFs5LqGJUznHViKeMtonvwwjk4HIvKWG7vgKRCp0hcrZGIAEfpuPJxDYVgmu6tmd_2DMkjP5PgRzY5O7gTfPVpRHv3ZzbqKdb2yATkqqR7rVQau85V36-UrBZZI1Ha8ywXXBDGVQsmDSCLf"/>
+</div>
+<span class="font-label-caps text-[10px] text-tertiary mb-2 block">SCIENCE</span>
+<h4 class="font-headline-md text-headline-md text-secondary mb-3 leading-tight">Eletrólitos e Performance Noturna</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-2">A hidratação além da água: como sais minerais agem na sua recuperação.</p>
+</div>
+<!-- Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] overflow-hidden bg-surface-container-high mb-6">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A cinematic street scene at night in a metropolis like Sao Paulo. The composition is asymmetrical, focusing on the vibrant neon signage reflecting in puddles on the dark pavement. High-key light-mode accents contrast with deep, moody shadows. The visual style is editorial and fast-paced, capturing the kinetic energy of premium urban nightlife." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdAtjyrZBO_ag8AxpMHi2L22xL_fb8u5uaQl4j9DqC4u0D8Wmo3FLNrcHhdkWYt53QFnJBjNliPxASuC_V5hl6Y1EKYic9TFkTqudodsYx0lI6-7E5X8s3U8mb8G4WFWkKfwplpt2lqT-ZKuIZr8DfmK0sHEBdm7l97KVR3BwqZeMiQ61EZtcnF2B8QNbY_3QEbPitKYE1Qnz4tdD4ZtO3_swmqvGAky7tU0YLn_7aslOXnhEoi97NeyKwfyZiLhpSF8DQgnqUD3Vt"/>
+</div>
+<span class="font-label-caps text-[10px] text-secondary-container mb-2 block">LIFESTYLE</span>
+<h4 class="font-headline-md text-headline-md text-secondary mb-3 leading-tight">O Guia do After-Hours Consciente</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-2">Onde encontrar as melhores experiências gastronômicas após as 3 da manhã.</p>
+</div>
+<!-- Card 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] overflow-hidden bg-surface-container-high mb-6">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An abstract artistic representation of sound waves and vibrant nightlife energy. The image uses heavy glass blurs and bokeh effects, with streaks of neon lime and magenta light cutting through a dark, textured background. The aesthetic is digital and high-energy, evoking the atmosphere of a premium music lounge or exclusive club." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqu0QCa6hMZgdKr8_TGI3Qa9Y-ChIOKsivxm9Ec6sUFNa_ZuOj5EKw7v5LoNFL4aQweE9YL2_094ukcOnWygy7BuAW2ZvS4h9MyRi6P2YcTuUczaEJLHmgLIp2WWPTPKCX08ydukW4neL51dJsH3hQtny7G946RdTzEDtFB86Cu7z_IzP2NBklF4HyQRW-aV5NuYSU8SEIGTHQ-wAD62eURa9Jkd4O3S1EqX6aFhqO6UnsGHX9AqMC0JeAyT8cPA3mtSkPfyg0wYGe"/>
+</div>
+<span class="font-label-caps text-[10px] text-secondary-container mb-2 block">CULTURE</span>
+<h4 class="font-headline-md text-headline-md text-secondary mb-3 leading-tight">Som &amp; Textura: O Curador da Mansão</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-2">Entrevista exclusiva com o DJ residente sobre a identidade sonora da marca.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-section-gap px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter w-full max-w-7xl mx-auto">
+<div class="md:col-span-1">
+<div class="font-headline-lg text-headline-lg font-extrabold text-secondary mb-6">
+                    Goró da Mansão
+                </div>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80 hover:opacity-100 transition-opacity">
+                    © 2024 Goró da Mansão. Disruptive Luxury.
+                </p>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-secondary font-bold">Explorar</span>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Shop All</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Science</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Ambassadors</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-secondary font-bold">Suporte</span>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Wholesale</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Contact</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Shipping</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-secondary font-bold">Legal</span>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Terms</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth parallax effect for the hero image
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroImage = document.querySelector('section img');
+            if(heroImage) {
+                heroImage.style.transform = `translateY(${scrolled * 0.4}px)`;
+            }
+            
+            // Header opacity change on scroll
+            const nav = document.querySelector('nav');
+            if (scrolled > 50) {
+                nav.classList.add('bg-surface/95');
+                nav.classList.remove('bg-surface/80');
+            } else {
+                nav.classList.add('bg-surface/80');
+                nav.classList.remove('bg-surface/95');
+            }
+        });
+
+        // Input focus animation
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                const line = input.nextElementSibling;
+                line.style.width = '100%';
+            });
+            input.addEventListener('blur', () => {
+                const line = input.nextElementSibling;
+                line.style.width = '0%';
+            });
+        });
+    </script>
+</body></html>

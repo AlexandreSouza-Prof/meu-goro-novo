@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Goró da Mansão | Product Catalog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+        }
+        .glow-magenta:hover {
+            box-shadow: 0 0 25px rgba(255, 171, 243, 0.3);
+            border-color: #ffabf3;
+        }
+        .glow-lime:hover {
+            box-shadow: 0 0 25px rgba(195, 244, 0, 0.3);
+            border-color: #c3f400;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0d0d0d;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #444748;
+            border-radius: 2px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#c4c7c7",
+                        "tertiary-fixed-dim": "#ffabf3",
+                        "on-primary": "#313030",
+                        "primary-fixed": "#e5e2e1",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#7c7a7a",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#5b005b",
+                        "on-tertiary-container": "#d900d9",
+                        "inverse-primary": "#5f5e5e",
+                        "secondary-fixed": "#c3f400",
+                        "secondary-fixed-dim": "#abd600",
+                        "inverse-on-surface": "#313030",
+                        "secondary-container": "#c3f400",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary": "#ffabf3",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "surface": "#131313",
+                        "surface-dim": "#131313",
+                        "background": "#131313",
+                        "on-secondary-fixed": "#161e00",
+                        "surface-container": "#20201f",
+                        "on-primary-fixed": "#1c1b1b",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary": "#283500",
+                        "on-primary-fixed-variant": "#474646",
+                        "surface-container-highest": "#353535",
+                        "on-tertiary-fixed": "#380038",
+                        "surface-container-high": "#2a2a2a",
+                        "outline-variant": "#444748",
+                        "on-background": "#e5e2e1",
+                        "primary-container": "#0d0d0d",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#ffffff",
+                        "primary": "#c9c6c5",
+                        "surface-bright": "#393939",
+                        "surface-tint": "#c9c6c5",
+                        "outline": "#8e9192",
+                        "on-secondary-fixed-variant": "#3c4d00",
+                        "on-tertiary-fixed-variant": "#810081",
+                        "tertiary-container": "#200020",
+                        "on-secondary-container": "#556d00",
+                        "tertiary-fixed": "#ffd7f5",
+                        "surface-variant": "#353535"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "section-gap": "120px",
+                        "base": "8px",
+                        "margin-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Bodoni Moda"],
+                        "headline-lg": ["Bodoni Moda"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-md": ["Bodoni Moda"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-display": ["Bodoni Moda"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-display": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_15px_rgba(195,244,0,0.1)] transition-all duration-300 ease-out flex justify-between items-center px-8 md:px-20 py-4 max-w-full">
+<div class="font-headline-md text-headline-md font-bold text-secondary tracking-tighter">Goró da Mansão</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-caps text-label-caps text-secondary border-b-2 border-secondary pb-1 transition-all duration-300 ease-out" href="#">Shop</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(195,244,0,0.6)] transition-all duration-300 ease-out" href="#">Philosophy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(195,244,0,0.6)] transition-all duration-300 ease-out" href="#">Ambassadors</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(195,244,0,0.6)] transition-all duration-300 ease-out" href="#">Journal</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors" data-icon="shopping_bag">shopping_bag</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors" data-icon="person">person</button>
+<button class="md:hidden material-symbols-outlined text-secondary" data-icon="menu">menu</button>
+</div>
+</nav>
+<main class="pt-32 pb-section-gap">
+<!-- Hero Section -->
+<header class="px-margin-mobile md:px-margin-desktop mb-24 max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end gap-gutter">
+<div class="max-w-2xl">
+<span class="font-label-caps text-label-caps text-secondary-fixed block mb-4">The Collection</span>
+<h1 class="font-headline-display text-headline-display text-secondary leading-none mb-8">Disruptive <br/><span class="italic text-outline">Elixirs</span></h1>
+</div>
+<div class="text-right max-w-xs pb-4">
+<p class="font-body-md text-on-surface-variant">High-stakes performance and damage reduction. Choose your frequency for the night ahead.</p>
+</div>
+</div>
+</header>
+<!-- Catalog Control Bar -->
+<section class="sticky top-20 z-40 bg-background/95 backdrop-blur-sm border-y border-outline-variant/30 py-6 px-margin-mobile md:px-margin-desktop mb-16">
+<div class="max-w-7xl mx-auto flex flex-wrap gap-8 items-center justify-between">
+<div class="flex gap-12 overflow-x-auto no-scrollbar">
+<div class="flex flex-col gap-2 min-w-max">
+<span class="font-label-caps text-label-caps text-on-surface-variant opacity-60">Intensity</span>
+<div class="flex gap-4">
+<button class="font-label-caps text-label-caps border-b-2 border-secondary text-secondary pb-1">All Levels</button>
+<button class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary pb-1 transition-colors">Low Phase</button>
+<button class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary pb-1 transition-colors">High Voltage</button>
+</div>
+</div>
+<div class="flex flex-col gap-2 min-w-max">
+<span class="font-label-caps text-label-caps text-on-surface-variant opacity-60">Flavor profile</span>
+<div class="flex gap-4">
+<button class="font-label-caps text-label-caps border-b-2 border-secondary text-secondary pb-1">Botanical</button>
+<button class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary pb-1 transition-colors">Electric Citric</button>
+<button class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary pb-1 transition-colors">Dark Berry</button>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 ml-auto">
+<span class="font-label-caps text-label-caps text-on-surface-variant">8 Results</span>
+<button class="p-2 border border-outline-variant hover:border-secondary transition-colors rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="tune">tune</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Product Grid -->
+<div class="px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-12">
+<!-- Card 1: Neon Magenta -->
+<article class="group relative bg-surface-container-low border border-outline-variant/30 transition-all duration-500 glow-magenta flex flex-col md:flex-row h-auto md:h-[500px] overflow-hidden">
+<div class="w-full md:w-1/2 relative bg-[#0D0D0D] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-40 z-10"></div>
+<img alt="Magenta Edition Bottle" class="h-[80%] w-auto object-contain transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3 z-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUjQT1QgiN9-rktuDw-aZR8CmS__qID44sZL7wPllUBu9ndqT-ywNVvsnZmgbIdl0B1-lpoMzo07SWDnZVtcoQFAqOqvgnwnmsTRvNGXI3Spoj3z3fxf_xmlT8k2OE9N1qq8vsMSgu7EXz0-YKQZ4GH8NuFIZCfikMmEzdixYpngN3DgiV_fGhEwK--CDD34dOAvhBSeYF0NYDZjIGxtCM0Et8Hxw1-GEj9el1O2nFbuF3D8r4Ne0QLOiRBVWpalFvaJv-IzKweIeP"/>
+</div>
+<div class="w-full md:w-1/2 p-8 flex flex-col justify-between border-t md:border-t-0 md:border-l border-outline-variant/30">
+<div>
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-headline-md text-headline-md text-secondary leading-tight">Neon <br/>Magenta Phase</h3>
+<span class="font-label-caps text-label-caps px-3 py-1 border border-tertiary-fixed-dim text-tertiary-fixed-dim rounded-full">High Voltage</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-8">A provocative fusion of wild hibiscus, dragon fruit, and clean botanical spirits. Designed for sustained high-energy peaks.</p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="px-2 py-1 bg-tertiary-container text-tertiary text-[10px] font-bold uppercase tracking-wider rounded">Sugar Free</span>
+<span class="px-2 py-1 bg-tertiary-container text-tertiary text-[10px] font-bold uppercase tracking-wider rounded">Vitamin B12+</span>
+<span class="px-2 py-1 bg-tertiary-container text-tertiary text-[10px] font-bold uppercase tracking-wider rounded">Electrolytes</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<div class="font-headline-md text-headline-md text-secondary">R$ 145,00</div>
+<button class="bg-surface text-secondary-fixed border border-secondary-fixed px-6 py-3 font-label-caps text-label-caps hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all duration-300">ADD TO CART</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Neon Green -->
+<article class="group relative bg-surface-container-low border border-outline-variant/30 transition-all duration-500 glow-lime flex flex-col md:flex-row h-auto md:h-[500px] overflow-hidden">
+<div class="w-full md:w-1/2 relative bg-[#0D0D0D] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-40 z-10"></div>
+<img alt="Lime Edition Bottle" class="h-[80%] w-auto object-contain transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3 z-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQIP0Iy2RtfqOveLd0qD51x9EErqDXk7bl_EdDRbVMUusrUrVQwKhyUHtlXdbYx-dkY5DUz9K7FcLYPB3DUm6j2rNfFfpp69suN0oX_9C23VMpJonr6TmetVT0qIjbcN9vAwlRA_uSopoB8zWHhW7sqZCi2mDggdetwtu_JsbnSI7iXNPuBeBMH4ReHtkhHsnF5xpwez4Fh5xkoI1S8kgRo92yyQYpxzftIdJWxa6jPi_CgPLb6F2uK6JLEU_dKb-offF4D1Ab1iuN"/>
+</div>
+<div class="w-full md:w-1/2 p-8 flex flex-col justify-between border-t md:border-t-0 md:border-l border-outline-variant/30">
+<div>
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-headline-md text-headline-md text-secondary leading-tight">Neon <br/>Lime Flux</h3>
+<span class="font-label-caps text-label-caps px-3 py-1 border border-secondary-fixed-dim text-secondary-fixed-dim rounded-full">Crystal Sharp</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-8">Ultra-crisp Persian lime paired with cold-pressed ginger and rare tonic salts. Precision cut for the focused reveler.</p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="px-2 py-1 bg-on-secondary-fixed-variant/20 text-secondary-fixed text-[10px] font-bold uppercase tracking-wider rounded border border-secondary-fixed/30">No Hangover Tech</span>
+<span class="px-2 py-1 bg-on-secondary-fixed-variant/20 text-secondary-fixed text-[10px] font-bold uppercase tracking-wider rounded border border-secondary-fixed/30">Dopamine Support</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<div class="font-headline-md text-headline-md text-secondary">R$ 138,00</div>
+<button class="bg-surface text-secondary-fixed border border-secondary-fixed px-6 py-3 font-label-caps text-label-caps hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all duration-300">ADD TO CART</button>
+</div>
+</div>
+</article>
+<!-- Card 3: Placeholder/Coming Soon styled -->
+<article class="group relative bg-surface-container-low border border-outline-variant/30 flex flex-col md:flex-row h-auto md:h-[500px] overflow-hidden grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+<div class="w-full md:w-1/2 relative bg-[#0D0D0D] flex items-center justify-center">
+<div class="absolute inset-0 flex items-center justify-center text-secondary/20 font-headline-display text-[120px] select-none italic">COMING</div>
+<div class="z-20 bg-background/80 backdrop-blur-md p-4 border border-outline-variant font-label-caps text-label-caps">DROPPING 01/25</div>
+</div>
+<div class="w-full md:w-1/2 p-8 flex flex-col justify-between border-t md:border-t-0 md:border-l border-outline-variant/30">
+<div>
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-headline-md text-headline-md text-secondary leading-tight">Cyan <br/>Midnight Drift</h3>
+<span class="font-label-caps text-label-caps px-3 py-1 border border-outline text-outline rounded-full">Deep Lounge</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-8">A meditative blend of blueberry, lavender essence, and calming adaptogens. For the pre-dawn wind-down.</p>
+</div>
+<div class="flex items-end justify-between">
+<div class="font-headline-md text-headline-md text-outline">TBA</div>
+<button class="bg-surface-variant text-on-surface-variant border border-outline-variant px-6 py-3 font-label-caps text-label-caps cursor-not-allowed">NOTIFY ME</button>
+</div>
+</div>
+</article>
+<!-- Card 4: Detailed Small Bento Style -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 h-full">
+<div class="bg-surface-container-high p-8 flex flex-col justify-center items-center text-center border border-outline-variant/30">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl mb-4" data-icon="rocket_launch">rocket_launch</span>
+<h4 class="font-headline-md text-headline-md text-secondary mb-2">Expedited Night</h4>
+<p class="text-on-surface-variant text-xs font-body-md">Delivery in under 60 minutes across all Mansão territories.</p>
+</div>
+<div class="bg-secondary-fixed p-8 flex flex-col justify-center items-center text-center">
+<h4 class="font-headline-md text-headline-md text-on-secondary-fixed mb-2 italic">Sub Club</h4>
+<p class="text-on-secondary-fixed-variant text-xs font-bold font-label-caps uppercase tracking-widest mb-4">Subscription Plan</p>
+<button class="bg-on-secondary-fixed text-secondary-fixed px-4 py-2 font-label-caps text-[10px] rounded-full">JOIN NOW</button>
+</div>
+<div class="col-span-1 sm:col-span-2 bg-[#1A1A1A] p-8 border border-outline-variant/30 flex items-center gap-8">
+<div class="text-secondary-fixed font-headline-lg text-headline-lg italic">20%</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-secondary">FIRST ORDER REWARD</h4>
+<p class="text-on-surface-variant text-sm">Use code <span class="text-tertiary-fixed-dim font-bold">MANSAO20</span> at checkout for your first luxury kit.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-section-gap px-margin-mobile md:px-margin-desktop opacity-80 hover:opacity-100 transition-opacity">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter w-full max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-lg text-headline-lg font-extrabold text-secondary mb-6">Goró da Mansão.</div>
+<p class="font-label-caps text-label-caps text-secondary mb-8">Disruptive Luxury.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-label-caps text-label-caps text-secondary font-bold">The Shop</h5>
+<a class="font-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Catalog</a>
+<a class="font-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Wholesale</a>
+<a class="font-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Exclusive Kit</a>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-label-caps text-label-caps text-secondary font-bold">Company</h5>
+<a class="font-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Philosophy</a>
+<a class="font-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Ambassadors</a>
+<a class="font-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Contact</a>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-label-caps text-label-caps text-secondary font-bold">Join the Circle</h5>
+<div class="flex border-b border-outline">
+<input class="bg-transparent border-none focus:ring-0 text-secondary w-full font-body-md p-2" placeholder="Your email" type="email"/>
+<button class="material-symbols-outlined text-secondary" data-icon="arrow_forward">arrow_forward</button>
+</div>
+<div class="mt-8 flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer" data-icon="public">public</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer" data-icon="share">share</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer" data-icon="favorite">favorite</span>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between gap-4">
+<span class="font-body-md text-on-surface-variant opacity-60 text-xs">© 2024 Goró da Mansão. Disruptive Luxury.</span>
+<div class="flex gap-8">
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-secondary" href="#">Terms</a>
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-secondary" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for header parallax
+        window.addEventListener('scroll', () => {
+            const scroll = window.pageYOffset;
+            const hero = document.querySelector('header');
+            if (hero) {
+                hero.style.transform = `translateY(${scroll * 0.1}px)`;
+                hero.style.opacity = 1 - (scroll / 600);
+            }
+        });
+
+        // Filter button toggles (simplified logic)
+        const filterButtons = document.querySelectorAll('section button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const parent = btn.parentElement;
+                parent.querySelectorAll('button').forEach(b => {
+                    b.classList.remove('border-b-2', 'border-secondary', 'text-secondary');
+                    b.classList.add('text-on-surface-variant');
+                });
+                btn.classList.add('border-b-2', 'border-secondary', 'text-secondary');
+                btn.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

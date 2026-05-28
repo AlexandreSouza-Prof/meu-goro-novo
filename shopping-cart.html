@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Seu Carrinho | Goró da Mansão</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#810081",
+                        "secondary-fixed-dim": "#abd600",
+                        "on-secondary": "#283500",
+                        "on-error-container": "#ffdad6",
+                        "background": "#131313",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed-variant": "#3c4d00",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#d900d9",
+                        "on-background": "#e5e2e1",
+                        "primary": "#c9c6c5",
+                        "secondary-fixed": "#c3f400",
+                        "on-surface-variant": "#c4c7c7",
+                        "on-primary-container": "#7c7a7a",
+                        "outline-variant": "#444748",
+                        "tertiary-fixed": "#ffd7f5",
+                        "surface-bright": "#393939",
+                        "inverse-primary": "#5f5e5e",
+                        "inverse-surface": "#e5e2e1",
+                        "primary-fixed": "#e5e2e1",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-fixed": "#161e00",
+                        "tertiary-fixed-dim": "#ffabf3",
+                        "secondary-container": "#c3f400",
+                        "outline": "#8e9192",
+                        "secondary": "#ffffff",
+                        "on-tertiary-fixed": "#380038",
+                        "surface-dim": "#131313",
+                        "surface-container": "#20201f",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface": "#131313",
+                        "tertiary-container": "#200020",
+                        "on-tertiary": "#5b005b",
+                        "surface-container-low": "#1c1b1b",
+                        "on-primary": "#313030",
+                        "surface-tint": "#c9c6c5",
+                        "surface-container-highest": "#353535",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-primary-fixed": "#1c1b1b",
+                        "surface-variant": "#353535",
+                        "on-secondary-container": "#556d00",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "primary-container": "#0d0d0d",
+                        "tertiary": "#ffabf3",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-on-surface": "#313030"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "120px",
+                        "margin-mobile": "20px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-md": ["Bodoni Moda"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-display": ["Bodoni Moda"],
+                        "headline-lg-mobile": ["Bodoni Moda"],
+                        "headline-lg": ["Bodoni Moda"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-display": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .neon-border-lime {
+            box-shadow: 0 0 10px rgba(195, 244, 0, 0.4);
+            border: 1px solid #c3f400;
+        }
+        .neon-border-magenta {
+            box-shadow: 0 0 10px rgba(255, 171, 243, 0.4);
+            border: 1px solid #ffabf3;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(26, 26, 26, 0.7);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #131313; }
+        ::-webkit-scrollbar-thumb { background: #353535; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #abd600; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_15px_rgba(195,244,0,0.1)] transition-all duration-300 ease-out flex justify-between items-center px-margin-desktop py-4 max-w-full">
+<div class="flex items-center gap-12">
+<span class="font-headline-md text-headline-md font-bold text-secondary tracking-tighter">Goró da Mansão</span>
+<div class="hidden md:flex gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(195,244,0,0.6)] transition-colors" href="#">Shop</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(195,244,0,0.6)] transition-colors" href="#">Philosophy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(195,244,0,0.6)] transition-colors" href="#">Ambassadors</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(195,244,0,0.6)] transition-colors" href="#">Journal</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-secondary hover:text-secondary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+<button class="text-secondary hover:text-secondary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</nav>
+<main class="pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<header class="mb-12">
+<h1 class="font-headline-lg text-headline-lg text-secondary mb-2 italic">Seu Carrinho</h1>
+<p class="font-body-md text-on-surface-variant uppercase tracking-widest">Prepare seu ritual para a noite</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Cart Items List -->
+<section class="lg:col-span-8 space-y-6">
+<!-- Item 1 -->
+<div class="glass-panel p-6 rounded-lg flex flex-col sm:flex-row gap-6 items-center group transition-all duration-500 hover:shadow-[0_0_30px_rgba(195,244,0,0.05)] border border-white/5">
+<div class="w-32 h-44 bg-surface-container-low rounded-md overflow-hidden flex-shrink-0 relative">
+<img alt="Neon Lime Flux Bottle" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ugxO2wqZrfhdi1d7c9gh-oKqhMjyj9H0XMtx2q6g81ZIfDmw0SfLUeU-nP5N6w0zKeN3fs4aywRL3gLfrV9jrWse5rHJk8Bk2PHnEDAIRx3jpzogzOlqObyz7oZt_qkjR6-tn9L1cEj6Pwy-lmnTEaSF6SgPRhY7LkTIF5vrzWknLDPhqa_ln3n853ZSI2GOF4SMoqwxx-rmu6TjEmJBx9WKi_iyejw9Y9CWBkCzaCoRdvVcZqUovhxZfKL"/>
+<div class="absolute inset-0 ring-1 ring-inset ring-secondary-fixed/20"></div>
+</div>
+<div class="flex-grow text-center sm:text-left">
+<div class="flex flex-col sm:flex-row justify-between items-start mb-2">
+<div>
+<h3 class="font-headline-md text-headline-md text-secondary">Neon Lime Flux</h3>
+<p class="font-label-caps text-label-caps text-secondary-fixed-dim">FLAVOR: CITRUS ELECTRIC</p>
+</div>
+<span class="font-headline-md text-headline-md text-secondary mt-2 sm:mt-0">R$ 145,00</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6 justify-center sm:justify-start">
+<span class="px-3 py-1 bg-surface-container-high border border-on-secondary-container text-[10px] font-label-caps text-secondary-fixed-dim rounded-full">SEM AÇÚCAR</span>
+<span class="px-3 py-1 bg-surface-container-high border border-on-secondary-container text-[10px] font-label-caps text-secondary-fixed-dim rounded-full">VITAMINA B12</span>
+</div>
+<div class="flex items-center justify-center sm:justify-between">
+<div class="flex items-center bg-surface-container rounded-full border border-white/10 px-2 py-1">
+<button class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="px-4 font-label-caps text-secondary">02</span>
+<button class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<button class="hidden sm:flex items-center gap-2 text-on-surface-variant hover:text-error transition-colors font-label-caps text-xs">
+<span class="material-symbols-outlined text-sm">delete</span> REMOVER
+                            </button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="glass-panel p-6 rounded-lg flex flex-col sm:flex-row gap-6 items-center group transition-all duration-500 hover:shadow-[0_0_30px_rgba(255,171,243,0.05)] border border-white/5">
+<div class="w-32 h-44 bg-surface-container-low rounded-md overflow-hidden flex-shrink-0 relative">
+<img alt="Neon Magenta Phase Bottle" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uhYEQ3YL-lB_BGr6E5VdUVXkqpWDJUdXSrhwUFZaSpUinH3GrXeXoCqJC5tlMnwqNC0109ZhfEJFkCpgOCDs5XeO4JHn8ZfSFIkIptuJLKe-D2I7-9bY4JZ3iKF9ZraCf1xUnfPjEKtRfQk2uTwdrLt2SfS93BT9AvIl-lBISUwhzMvxo2iVoYiM6pc_sCm-DBYnqUEbwsa633VbYB4lE8uXff6OiHuz9IxeSSXh2lpC63ycDnTiWBMjAw"/>
+<div class="absolute inset-0 ring-1 ring-inset ring-tertiary/20"></div>
+</div>
+<div class="flex-grow text-center sm:text-left">
+<div class="flex flex-col sm:flex-row justify-between items-start mb-2">
+<div>
+<h3 class="font-headline-md text-headline-md text-secondary">Neon Magenta Phase</h3>
+<p class="font-label-caps text-label-caps text-tertiary">FLAVOR: WILD BERRY GLOW</p>
+</div>
+<span class="font-headline-md text-headline-md text-secondary mt-2 sm:mt-0">R$ 145,00</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6 justify-center sm:justify-start">
+<span class="px-3 py-1 bg-surface-container-high border border-on-tertiary-fixed-variant text-[10px] font-label-caps text-tertiary rounded-full">BOTÂNICO</span>
+<span class="px-3 py-1 bg-surface-container-high border border-on-tertiary-fixed-variant text-[10px] font-label-caps text-tertiary rounded-full">ZERO ÁLCOOL</span>
+</div>
+<div class="flex items-center justify-center sm:justify-between">
+<div class="flex items-center bg-surface-container rounded-full border border-white/10 px-2 py-1">
+<button class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-tertiary transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="px-4 font-label-caps text-secondary">01</span>
+<button class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-tertiary transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<button class="hidden sm:flex items-center gap-2 text-on-surface-variant hover:text-error transition-colors font-label-caps text-xs">
+<span class="material-symbols-outlined text-sm">delete</span> REMOVER
+                            </button>
+</div>
+</div>
+</div>
+<!-- Complete Your Ritual (Upsell) -->
+<div class="pt-12">
+<h2 class="font-label-caps text-label-caps text-secondary tracking-[0.3em] mb-8">COMPLETE SEU RITUAL</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Upsell 1 -->
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center gap-4 group cursor-pointer hover:bg-surface-container transition-colors border border-white/5">
+<div class="w-20 h-20 rounded bg-background flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700" data-alt="A luxurious, minimalist black matte hip flask with polished silver accents, sitting on a dark marble surface. Sharp rim lighting highlights its sleek curves and high-end texture. The aesthetic is sophisticated and exclusive, fitting the disruptive luxury theme of the brand with deep charcoal tones and a single neon lime glint on the cap." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvCJZ0yx8QXtT83fdJ-igBGORfgyFTKSwULqW7DX2B2Wd9Tc09OVGqZTN2Rul-co-oUWYH9T8qzk54jcIEutnETm5TIKRY8KeRKdqnUhRSdDSqT4Vs-tq6wklUASTVC_75vByO7V-CKAxQ0EYC0DIoj93RK-CjONxt9B_8ouHKx5zQCdUj3IIuVCjyFN2QYboM05KwYO6iyoFZLBBtcgpZFHPq1NAa6QnBHQIzYaNYkCEeONGZAm5VhBzN3NG8W_9SKzp4FUWwxtYO"/>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-md text-secondary text-sm font-bold">Midnight Flask Limited</h4>
+<p class="text-xs text-secondary-fixed-dim font-label-caps">+ R$ 220,00</p>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-white/20 text-secondary hover:bg-secondary-fixed hover:text-on-secondary-fixed hover:border-secondary-fixed transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<!-- Upsell 2 -->
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center gap-4 group cursor-pointer hover:bg-surface-container transition-colors border border-white/5">
+<div class="w-20 h-20 rounded bg-background flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700" data-alt="An exclusive black metal membership card for an elite club, featuring etched geometric patterns and a glowing neon cyan line along the edge. The card is held by a hand in soft focus, with dramatic chiaroscuro lighting against a dark lounge background. The image evokes a sense of provocative exclusivity and high-energy nightlife membership." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxvHpaI9SNOAn3k3CZp2yFReO5jg45HFh163j5Zqod3E8UKPOVVjUuTNwSVs1vr4aTc1AJ6WANCt53Bh_Fg9Cqt7YkDSy1S7FLivVXfbcmf0I-olgLI1Lqj-XOBlg9vroQLunPS_g0EGnNvi80THRym_Wm3GjPAO-0mDhaO96g4RGv2EX9upfHDyPaxmK9sYzYwXKuNOf9dzKcX0zgZaSgrE13hRvkCRUWGhGVkoQ_VueO6AZ7OS63RULZy26C0P93wnB6Kw1SOY72"/>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-md text-secondary text-sm font-bold">Elite Mansion Club</h4>
+<p class="text-xs text-secondary-fixed-dim font-label-caps">PLANO ANUAL</p>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-white/20 text-secondary hover:bg-secondary-fixed hover:text-on-secondary-fixed hover:border-secondary-fixed transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Order Summary Section -->
+<aside class="lg:col-span-4 sticky top-32">
+<div class="glass-panel p-8 rounded-lg border border-secondary-fixed/20 neon-border-lime">
+<h2 class="font-headline-md text-headline-md text-secondary mb-8 italic">Resumo do Pedido</h2>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between font-body-md text-on-surface-variant">
+<span>Subtotal</span>
+<span class="text-secondary">R$ 435,00</span>
+</div>
+<div class="flex justify-between font-body-md text-on-surface-variant">
+<span>Frete Express</span>
+<span class="text-secondary-fixed-dim font-label-caps">GRÁTIS</span>
+</div>
+<div class="flex justify-between font-body-md text-on-surface-variant">
+<span>Taxas de Conveniência</span>
+<span class="text-secondary">R$ 12,00</span>
+</div>
+<div class="pt-4 border-t border-white/10">
+<div class="flex justify-between items-end">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">TOTAL ESTIMADO</p>
+<span class="font-headline-lg text-headline-lg text-secondary">R$ 447,00</span>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<button class="w-full py-4 bg-transparent border border-secondary-fixed text-secondary-fixed font-label-caps tracking-widest hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all duration-300 shadow-[0_0_15px_rgba(195,244,0,0.3)]">
+                            FINALIZAR COMPRA
+                        </button>
+<p class="text-[10px] text-center text-on-surface-variant font-label-caps opacity-60">
+                            DISPONÍVEL EM CRÉDITO, DÉBITO E PIX
+                        </p>
+</div>
+<div class="mt-8 pt-8 border-t border-white/10 space-y-4">
+<div class="flex gap-3 items-center text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-xl">verified</span>
+<span class="text-xs font-label-caps">PAGAMENTO SEGURO SSL</span>
+</div>
+<div class="flex gap-3 items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">local_shipping</span>
+<span class="text-xs font-label-caps">ENTREGA EM ATÉ 24H (SP/RJ)</span>
+</div>
+</div>
+</div>
+<div class="mt-6 p-4 border border-white/5 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">confirmation_number</span>
+<span class="font-label-caps text-xs text-on-surface-variant">POSSUI UM CUPOM?</span>
+</div>
+<button class="text-secondary-fixed-dim font-label-caps text-xs hover:underline">APLICAR</button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-section-gap px-margin-desktop mt-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter w-full max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="font-headline-lg text-headline-lg font-extrabold text-secondary block mb-6">Goró da Mansão</span>
+<p class="font-body-md text-on-surface-variant opacity-80 mb-6">Redefinindo o luxo através do vigor botânico e da clareza absoluta.</p>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-secondary mb-6">SOBRE</h5>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">Our Story</a></li>
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">Find Us</a></li>
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-secondary mb-6">SHOP</h5>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">Bestseller</a></li>
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">Le Spritz</a></li>
+<li><a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#">Bundles</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-secondary mb-6">NEWSLETTER</h5>
+<form class="relative group">
+<input class="w-full bg-transparent border-b border-outline-variant py-2 focus:border-secondary-fixed outline-none transition-colors text-on-surface" placeholder="Seu e-mail" type="email"/>
+<button class="absolute right-0 bottom-2 text-secondary hover:text-secondary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</form>
+<p class="mt-4 text-[10px] text-on-surface-variant opacity-60 uppercase tracking-tighter">Assine para receber convites exclusivos.</p>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-label-caps text-[10px] text-on-surface-variant">© 2024 Goró da Mansão. Disruptive Luxury.</p>
+<div class="flex gap-6">
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-secondary" href="#">Terms</a>
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-secondary" href="#">Privacy</a>
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-secondary" href="#">Wholesale</a>
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-secondary" href="#">Contact</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple interactivity for quantity selectors
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const icon = this.querySelector('.material-symbols-outlined');
+                if (icon) {
+                    // Visual feedback for click
+                    this.classList.add('scale-90');
+                    setTimeout(() => this.classList.remove('scale-90'), 150);
+                }
+            });
+        });
+
+        // Sticky Navbar Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2', 'bg-surface/95');
+                nav.classList.remove('py-4', 'bg-surface/80');
+            } else {
+                nav.classList.add('py-4', 'bg-surface/80');
+                nav.classList.remove('py-2', 'bg-surface/95');
+            }
+        });
+    </script>
+</body></html>

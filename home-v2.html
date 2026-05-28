@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Goró da Mansão | Disruptive Luxury</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --primary: #c9c6c5;
+            --secondary: #c3f400;
+            --background: #0d0d0d;
+        }
+        body {
+            background-color: var(--background);
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+            color: transparent;
+        }
+        .neon-glow-lime {
+            box-shadow: 0 0 30px rgba(195, 244, 0, 0.2);
+        }
+        .scanlines {
+            background: linear-gradient(to bottom, transparent 50%, rgba(195, 244, 0, 0.02) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        .glitch-text {
+            position: relative;
+            animation: glitch 3s infinite;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            2% { transform: translate(-2px, 2px); text-shadow: 2px 0 #ff00ff; }
+            4% { transform: translate(2px, -2px); text-shadow: -2px 0 #00ffff; }
+            6% { transform: translate(0); }
+        }
+        .horizontal-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .horizontal-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .floating-ice {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        .bubble {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, rgba(195, 244, 0, 0.4), transparent);
+            border-radius: 50%;
+            filter: blur(2px);
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "inverse-surface": "#e5e2e1",
+                "tertiary-container": "#200020",
+                "on-surface-variant": "#c4c7c7",
+                "surface-dim": "#131313",
+                "on-tertiary-fixed": "#380038",
+                "outline": "#8e9192",
+                "tertiary-fixed-dim": "#ffabf3",
+                "outline-variant": "#444748",
+                "secondary-container": "#c3f400",
+                "primary-container": "#0d0d0d",
+                "surface-container-high": "#2a2a2a",
+                "secondary-fixed-dim": "#abd600",
+                "on-surface": "#e5e2e1",
+                "error-container": "#93000a",
+                "tertiary": "#ffabf3",
+                "on-primary-fixed": "#1c1b1b",
+                "primary-fixed": "#e5e2e1",
+                "on-error": "#690005",
+                "surface-container-low": "#1c1b1b",
+                "error": "#ffb4ab",
+                "on-secondary-container": "#556d00",
+                "on-background": "#e5e2e1",
+                "secondary-fixed": "#c3f400",
+                "surface-bright": "#393939",
+                "on-tertiary-container": "#d900d9",
+                "on-secondary-fixed": "#161e00",
+                "background": "#0d0d0d",
+                "surface-variant": "#353535",
+                "inverse-on-surface": "#313030",
+                "inverse-primary": "#5f5e5e",
+                "surface-container-highest": "#353535",
+                "on-primary-container": "#7c7a7a",
+                "on-tertiary-fixed-variant": "#810081",
+                "on-secondary": "#283500",
+                "secondary": "#ffffff",
+                "on-error-container": "#ffdad6",
+                "surface-container": "#20201f",
+                "surface": "#131313",
+                "surface-container-lowest": "#0e0e0e",
+                "primary-fixed-dim": "#c9c6c5",
+                "on-primary-fixed-variant": "#474646",
+                "on-tertiary": "#5b005b",
+                "surface-tint": "#c9c6c5",
+                "on-primary": "#313030",
+                "primary": "#c9c6c5",
+                "tertiary-fixed": "#ffd7f5",
+                "on-secondary-fixed-variant": "#3c4d00"
+            },
+            "fontFamily": {
+                "label-caps": ["Hanken Grotesk"],
+                "body-md": ["Hanken Grotesk"],
+                "headline-lg": ["Bodoni Moda"],
+                "headline-lg-mobile": ["Bodoni Moda"],
+                "headline-md": ["Bodoni Moda"],
+                "headline-display": ["Bodoni Moda"],
+                "body-lg": ["Hanken Grotesk"]
+            },
+            "spacing": {
+                "margin-desktop": "80px",
+                "section-gap": "120px",
+                "base": "8px",
+                "margin-mobile": "20px",
+                "gutter": "24px"
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<div class="scanlines fixed inset-0 z-50"></div>
+<!-- Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_15px_rgba(195,244,0,0.1)] transition-all duration-300 ease-out">
+<nav class="flex justify-between items-center px-6 md:px-margin-desktop py-4 max-w-full">
+<div class="font-headline-md text-headline-md font-bold text-secondary tracking-tighter">Goró da Mansão</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-caps text-label-caps text-secondary border-b-2 border-secondary pb-1" href="#">Shop</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Philosophy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Ambassadors</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Journal</a>
+</div>
+<div class="flex items-center gap-6 text-secondary">
+<button class="material-symbols-outlined hover:text-secondary-fixed transition-colors">shopping_bag</button>
+<button class="material-symbols-outlined hover:text-secondary-fixed transition-colors">person</button>
+<button class="md:hidden material-symbols-outlined">menu</button>
+</div>
+</nav>
+</header>
+<main class="relative">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex flex-col items-center justify-center pt-24 overflow-hidden px-margin-mobile">
+<div class="absolute inset-0 pointer-events-none overflow-hidden" id="hero-bg">
+<!-- Bubbles will be injected here via JS -->
+</div>
+<div class="relative z-10 w-full max-w-7xl text-center">
+<div class="relative mb-[-10%] md:mb-[-5%] z-0">
+<h1 class="font-headline-display text-[15vw] leading-none uppercase tracking-tighter opacity-20 select-none text-outline">GORÓ</h1>
+</div>
+<div class="relative z-20 flex flex-col items-center">
+<div class="relative group">
+<div class="absolute inset-0 bg-secondary-fixed/20 blur-[100px] rounded-full scale-150 animate-pulse"></div>
+<img alt="Goró da Mansão Bottle" class="w-[280px] md:w-[450px] relative z-10 drop-shadow-[0_0_80px_rgba(195,244,0,0.4)] transform hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida/ADBb0ugxO2wqZrfhdi1d7c9gh-oKqhMjyj9H0XMtx2q6g81ZIfDmw0SfLUeU-nP5N6w0zKeN3fs4aywRL3gLfrV9jrWse5rHJk8Bk2PHnEDAIRx3jpzogzOlqObyz7oZt_qkjR6-tn9L1cEj6Pwy-lmnTEaSF6SgPRhY7LkTIF5vrzWknLDPhqa_ln3n853ZSI2GOF4SMoqwxx-rmu6TjEmJBx9WKi_iyejw9Y9CWBkCzaCoRdvVcZqUovhxZfKL"/>
+<!-- Floating Ice Particles -->
+<div class="floating-ice absolute top-1/4 -left-10 w-8 h-8 bg-white/20 backdrop-blur-sm rotate-45 border border-white/40"></div>
+<div class="floating-ice absolute top-1/2 -right-16 w-6 h-6 bg-white/10 backdrop-blur-sm rotate-12 border border-white/20" style="animation-delay: 1s"></div>
+<div class="floating-ice absolute bottom-1/4 left-0 w-10 h-10 bg-white/15 backdrop-blur-sm -rotate-12 border border-white/30" style="animation-delay: 2s"></div>
+</div>
+</div>
+<div class="relative mt-[-10%] md:mt-[-8%] z-30">
+<h2 class="font-headline-display text-[8vw] md:text-[6vw] italic font-black text-secondary-fixed drop-shadow-[0_0_20px_rgba(195,244,0,0.6)]">DA MANSÃO</h2>
+<p class="font-headline-md text-headline-md mt-4 tracking-widest uppercase">Sabor Energético. Zero Risco.</p>
+</div>
+</div>
+</section>
+<!-- The "Why" High-Contrast Comparison -->
+<section class="py-section-gap bg-surface-container-lowest overflow-hidden">
+<div class="px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2">
+<!-- Left: Chaos -->
+<div class="p-12 md:p-20 border-b md:border-b-0 md:border-r border-white/5 relative group bg-gradient-to-br from-black to-transparent">
+<div class="absolute top-0 left-0 w-full h-1 bg-error/30"></div>
+<h3 class="font-headline-lg text-error mb-8 glitch-text">A Mistura Perigosa</h3>
+<p class="font-body-lg text-on-surface-variant mb-12 opacity-60">Cafeína + Taurina + Álcool. Uma bomba cardiovascular que mascara seu limite e destrói seu amanhã.</p>
+<ul class="space-y-6">
+<li class="flex items-center gap-4 text-error/50 font-label-caps">
+<span class="material-symbols-outlined">heart_broken</span> Arritmia Severa
+                            </li>
+<li class="flex items-center gap-4 text-error/50 font-label-caps">
+<span class="material-symbols-outlined">bolt</span> Crash de Dopamina
+                            </li>
+<li class="flex items-center gap-4 text-error/50 font-label-caps">
+<span class="material-symbols-outlined">warning</span> Desidratação Extrema
+                            </li>
+</ul>
+</div>
+<!-- Right: Precision -->
+<div class="p-12 md:p-20 relative group bg-gradient-to-bl from-secondary-fixed/5 to-transparent">
+<div class="absolute top-0 left-0 w-full h-1 bg-secondary-fixed"></div>
+<h3 class="font-headline-lg text-secondary-fixed mb-8">A Fórmula Goró</h3>
+<p class="font-body-lg text-on-surface-variant mb-12">Bio-otimização para o ritual noturno. Sustentamos sua energia sem cobrar o preço da saúde.</p>
+<div class="grid grid-cols-2 gap-8">
+<div class="p-6 bg-surface-container-high rounded-xl border border-secondary-fixed/20">
+<div class="text-secondary-fixed font-headline-md mb-2">B12</div>
+<div class="text-[10px] font-label-caps text-on-surface-variant">Proteção Neural</div>
+</div>
+<div class="p-6 bg-surface-container-high rounded-xl border border-secondary-fixed/20">
+<div class="text-secondary-fixed font-headline-md mb-2">ELETRÓLITOS</div>
+<div class="text-[10px] font-label-caps text-on-surface-variant">Hidratação Ativa</div>
+</div>
+<div class="p-6 bg-surface-container-high rounded-xl border border-secondary-fixed/20">
+<div class="text-secondary-fixed font-headline-md mb-2">0%</div>
+<div class="text-[10px] font-label-caps text-on-surface-variant">Cafeína &amp; Taurina</div>
+</div>
+<div class="p-6 bg-secondary-fixed/10 rounded-xl border border-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl">verified</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Showcase (Boutique Layout) -->
+<section class="py-section-gap overflow-hidden">
+<div class="px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto mb-16 flex justify-between items-end">
+<div>
+<span class="font-label-caps text-secondary-fixed tracking-widest">CURATED COLLECTION</span>
+<h2 class="font-headline-lg mt-2">The Boutique</h2>
+</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-white/10 transition-colors"><span class="material-symbols-outlined">arrow_back</span></button>
+<button class="w-12 h-12 rounded-full border border-secondary-fixed flex items-center justify-center bg-secondary-fixed text-black"><span class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+</div>
+<div class="horizontal-scroll flex gap-gutter overflow-x-auto px-6 md:px-margin-desktop pb-12 snap-x">
+<!-- Product 1 -->
+<div class="flex-none w-[320px] md:w-[450px] snap-center group">
+<div class="aspect-[3/4] bg-surface-container-high rounded-3xl overflow-hidden relative mb-8 flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+<img alt="The Original" class="h-4/5 object-contain relative z-20 group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida/ADBb0ugxO2wqZrfhdi1d7c9gh-oKqhMjyj9H0XMtx2q6g81ZIfDmw0SfLUeU-nP5N6w0zKeN3fs4aywRL3gLfrV9jrWse5rHJk8Bk2PHnEDAIRx3jpzogzOlqObyz7oZt_qkjR6-tn9L1cEj6Pwy-lmnTEaSF6SgPRhY7LkTIF5vrzWknLDPhqa_ln3n853ZSI2GOF4SMoqwxx-rmu6TjEmJBx9WKi_iyejw9Y9CWBkCzaCoRdvVcZqUovhxZfKL"/>
+<div class="absolute top-8 right-8 z-30 font-headline-md text-secondary-fixed">R$ 24,90</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md mb-1">Mansion Original</h4>
+<p class="font-body-md text-on-surface-variant italic">Lime Glow Edition</p>
+</div>
+<button class="font-label-caps text-[10px] tracking-widest border border-secondary-fixed px-6 py-3 rounded-full hover:bg-secondary-fixed hover:text-black transition-all">ADD TO RITUAL</button>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="flex-none w-[320px] md:w-[450px] snap-center group">
+<div class="aspect-[3/4] bg-surface-container-high rounded-3xl overflow-hidden relative mb-8 flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+<img alt="Midnight Magenta" class="h-4/5 object-contain relative z-20 group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida/ADBb0uhYEQ3YL-lB_BGr6E5VdUVXkqpWDJUdXSrhwUFZaSpUinH3GrXeXoCqJC5tlMnwqNC0109ZhfEJFkCpgOCDs5XeO4JHn8ZfSFIkIptuJLKe-D2I7-9bY4JZ3iKF9ZraCf1xUnfPjEKtRfQk2uTwdrLt2SfS93BT9AvIl-lBISUwhzMvxo2iVoYiM6pc_sCm-DBYnqUEbwsa633VbYB4lE8uXff6OiHuz9IxeSSXh2lpC63ycDnTiWBMjAw"/>
+<div class="absolute top-8 right-8 z-30 font-headline-md text-tertiary">R$ 28,00</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md mb-1">Midnight Berry</h4>
+<p class="font-body-md text-on-surface-variant italic">Magenta Night</p>
+</div>
+<button class="font-label-caps text-[10px] tracking-widest border border-tertiary px-6 py-3 rounded-full hover:bg-tertiary hover:text-black transition-all">ADD TO RITUAL</button>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="flex-none w-[320px] md:w-[450px] snap-center group">
+<div class="aspect-[3/4] bg-surface-container-high rounded-3xl overflow-hidden relative mb-8 border-2 border-dashed border-white/10 flex flex-col items-center justify-center text-center p-12">
+<span class="material-symbols-outlined text-6xl text-secondary-fixed mb-4">lock</span>
+<h4 class="font-headline-md mb-2">Secret Drop #04</h4>
+<p class="font-body-md text-on-surface-variant">Available exclusively for Club Members next Friday.</p>
+<button class="mt-8 font-label-caps text-label-caps bg-white text-black px-8 py-3">JOIN THE WAITLIST</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Integrated from Components -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-section-gap px-6 md:px-margin-desktop mt-20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter w-full max-w-7xl mx-auto">
+<div class="md:col-span-1">
+<div class="font-headline-lg text-headline-lg font-extrabold text-secondary mb-6">Goró da Mansão</div>
+<p class="font-body-md text-on-surface-variant opacity-80 mb-6">Disruptive Luxury. Redefining the high-stakes nightlife experience with science-backed pleasure.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:text-secondary-fixed hover:border-secondary-fixed transition-all" href="#"><span class="material-symbols-outlined text-sm">share</span></a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:text-secondary-fixed hover:border-secondary-fixed transition-all" href="#"><span class="material-symbols-outlined text-sm">public</span></a>
+</div>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-secondary mb-6">EXPLORE</h5>
+<ul class="space-y-4 font-body-md text-on-surface-variant">
+<li><a class="hover:text-tertiary transition-colors" href="#">Products</a></li>
+<li><a class="hover:text-tertiary transition-colors" href="#">Gift Cards</a></li>
+<li><a class="hover:text-tertiary transition-colors" href="#">Store Locator</a></li>
+<li><a class="hover:text-tertiary transition-colors" href="#">Wholesale</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-secondary mb-6">SUPPORT</h5>
+<ul class="space-y-4 font-body-md text-on-surface-variant">
+<li><a class="hover:text-tertiary transition-colors" href="#">Terms</a></li>
+<li><a class="hover:text-tertiary transition-colors" href="#">Privacy</a></li>
+<li><a class="hover:text-tertiary transition-colors" href="#">Contact</a></li>
+<li><a class="hover:text-tertiary transition-colors" href="#">FAQ</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-secondary mb-6">CONTACT</h5>
+<p class="font-body-md text-on-surface-variant mb-4">Mansão Business Center, SP<br/>contato@goroda.mansao</p>
+<div class="p-4 border border-outline-variant/30 rounded-lg">
+<p class="font-label-caps text-[10px] text-on-surface-variant italic uppercase">Beba com inteligência. Proibido para menores de 18 anos.</p>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-label-caps text-[10px] text-on-surface-variant">© 2024 Goró da Mansão. Disruptive Luxury.</p>
+<div class="flex gap-8">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase">MADE BY MANSÃO GROUP</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">VISA / MC / PIX</span>
+</div>
+</div>
+</footer>
+<!-- FAB for quick shop -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-secondary-fixed text-black rounded-full shadow-[0_10px_40px_rgba(195,244,0,0.4)] flex items-center justify-center group z-40">
+<span class="material-symbols-outlined transition-transform group-hover:scale-110" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</button>
+<script>
+        // Interactive Bubbles
+        const heroBg = document.getElementById('hero-bg');
+        for (let i = 0; i < 15; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 100 + 50;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${Math.random() * 100}%`;
+            bubble.style.top = `${Math.random() * 100}%`;
+            bubble.style.opacity = Math.random() * 0.3;
+            heroBg.appendChild(bubble);
+        }
+
+        window.addEventListener('scroll', () => {
+            const scroll = window.scrollY;
+            const bubbles = document.querySelectorAll('.bubble');
+            bubbles.forEach((b, index) => {
+                const speed = (index + 1) * 0.05;
+                b.style.transform = `translateY(${scroll * speed}px)`;
+            });
+
+            // Header interaction
+            const header = document.querySelector('header');
+            if (scroll > 50) {
+                header.classList.add('py-2', 'bg-surface/95');
+                header.classList.remove('py-4', 'bg-surface/80');
+            } else {
+                header.classList.remove('py-2', 'bg-surface/95');
+                header.classList.add('py-4', 'bg-surface/80');
+            }
+        });
+
+        // Parallax bottle
+        window.addEventListener('mousemove', (e) => {
+            const bottle = document.querySelector('img[src="https://lh3.googleusercontent.com/aida/ADBb0ugxO2wqZrfhdi1d7c9gh-oKqhMjyj9H0XMtx2q6g81ZIfDmw0SfLUeU-nP5N6w0zKeN3fs4aywRL3gLfrV9jrWse5rHJk8Bk2PHnEDAIRx3jpzogzOlqObyz7oZt_qkjR6-tn9L1cEj6Pwy-lmnTEaSF6SgPRhY7LkTIF5vrzWknLDPhqa_ln3n853ZSI2GOF4SMoqwxx-rmu6TjEmJBx9WKi_iyejw9Y9CWBkCzaCoRdvVcZqUovhxZfKL"]');
+            if(bottle) {
+                const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+                const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+                bottle.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            }
+        });
+    </script>
+</body></html>
